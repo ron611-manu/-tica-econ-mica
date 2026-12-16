@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Instituciones, Ética Pública y Confianza Ciudadana — Venezuela</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+  :root {
+    --bg-stage-outer: oklch(0.11 0.025 255);
+    --surface-dark: oklch(0.17 0.035 255);
+    --surface-dark-card: oklch(0.22 0.035 255 / 0.78);
+    --surface-dark-hover: oklch(0.27 0.04 255 / 0.92);
+    --border-dark: oklch(1 0 0 / 0.13);
+
+    --surface-light: oklch(0.97 0.01 85);
+    --surface-light-card: oklch(1 0 0);
+    --surface-light-subtle: oklch(0.935 0.012 85);
+    --border-light: oklch(0.2 0.02 255 / 0.10);
+
+    --text-on-dark: oklch(0.98 0.005 85);
+    --text-on-dark-muted: oklch(0.80 0.015 255);
+    --text-on-light: oklch(0.19 0.03 255);
+    --text-on-light-muted: oklch(0.44 0.025 255);
+
+    --accent-solid: oklch(0.74 0.14 75);
+    --accent-text: oklch(0.79 0.14 75);
+    --accent-tint: oklch(0.74 0.14 75 / 0.15);
+
+    --critical-solid: oklch(0.51 0.18 25);
+    --critical-text: oklch(0.47 0.18 25);
+    --critical-text-on-dark: oklch(0.75 0.15 25);
+    --critical-tint: oklch(0.51 0.18 25 / 0.09);
+
+    --positive-solid: oklch(0.52 0.12 175);
+    --positive-text: oklch(0.43 0.12 175);
+    --positive-tint: oklch(0.52 0.12 175 / 0.10);
+
+    --shadow-light: 0 2px 6px oklch(0.2 0.03 255 / 0.04), 0 18px 42px -12px oklch(0.2 0.03 255 / 0.09);
+    --shadow-dark: 0 12px 32px -8px oklch(0.05 0.02 255 / 0.65);
+
+    --radius-outer: 24px;
+    --radius-inner: 14px;
+    --stage-scale: 1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-stage-outer);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    touch-action: none;
+  }
+
+  .slide-stage {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 1920px;
+    height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--stage-scale));
+    transform-origin: center center;
+    overflow: hidden;
+    box-shadow: 0 32px 100px oklch(0.04 0.02 255 / 0.8);
+    background: var(--surface-dark);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    padding: 74px 104px 82px 104px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(100%);
+    transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+                opacity 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.72s;
+  }
+
+  .slide.is-above { transform: translateY(-100%); opacity: 0; visibility: hidden; }
+  .slide.is-below { transform: translateY(100%); opacity: 0; visibility: hidden; }
+  .slide.active { visibility: visible; opacity: 1; pointer-events: auto; transform: translateY(0); z-index: 2; }
+
+  .theme-dark {
+    background:
+      radial-gradient(circle at 84% 20%, oklch(0.74 0.14 75 / 0.14), transparent 44%),
+      radial-gradient(circle at 10% 88%, oklch(0.36 0.11 255 / 0.35), transparent 52%),
+      linear-gradient(145deg in oklch, oklch(0.14 0.03 255) 0%, oklch(0.20 0.04 252) 100%);
+    color: var(--text-on-dark);
+  }
+
+  .theme-light {
+    background:
+      radial-gradient(circle at 90% 10%, oklch(0.74 0.14 75 / 0.11), transparent 42%),
+      linear-gradient(160deg in oklch, oklch(0.98 0.008 85) 0%, oklch(0.95 0.014 82) 100%);
+    color: var(--text-on-light);
+  }
+
+  .bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, oklch(1 0 0 / 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(1 0 0 / 0.03) 1px, transparent 1px);
+    background-size: 96px 96px;
+    pointer-events: none;
+  }
+
+  .theme-light .bg-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.2 0.03 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.2 0.03 255 / 0.035) 1px, transparent 1px);
+  }
+
+  .display-font { font-family: 'Cormorant Garamond', Georgia, serif; font-optical-sizing: auto; text-wrap: balance; }
+
+  .eyebrow {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+  .theme-dark .eyebrow { color: var(--accent-text); }
+  .theme-light .eyebrow { color: var(--critical-text); }
+  .eyebrow.teal { color: var(--positive-text); }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 100px;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .slide-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 74px;
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    margin-top: 10px;
+    text-wrap: balance;
+  }
+
+  .kinetic-line { display: inline-block; overflow: hidden; vertical-align: bottom; }
+
+  .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(65%) rotateX(-25deg);
+    transform-origin: bottom left;
+    transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease;
+  }
+
+  .slide.active .word { opacity: 1; transform: translateY(0) rotateX(0); }
+
+  .em-gold { font-style: italic; font-weight: 700; color: var(--accent-text); position: relative; }
+  .em-crimson { font-style: italic; font-weight: 700; color: var(--critical-text); position: relative; }
+  .em-teal { font-style: italic; font-weight: 700; color: var(--positive-text); position: relative; }
+
+  .em-underline::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 4px; height: 3px;
+    background: currentColor; opacity: 0.55;
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.55s;
+  }
+
+  .slide.active .em-underline::after { transform: scaleX(1); }
+
+  .lead { font-size: 25px; line-height: 1.48; max-width: 60ch; text-wrap: pretty; }
+  .theme-dark .lead { color: var(--text-on-dark-muted); }
+  .theme-light .lead { color: var(--text-on-light-muted); }
+
+  .num-tabular { font-variant-numeric: tabular-nums; }
+
+  .panel-anim { opacity: 0; transform: translateY(42px) scale(0.97); }
+  .slide.active .panel-anim { animation: panelRise 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+  .d1 { animation-delay: 0.08s !important; }
+  .d2 { animation-delay: 0.18s !important; }
+  .d3 { animation-delay: 0.30s !important; }
+  .d4 { animation-delay: 0.42s !important; }
+  .d5 { animation-delay: 0.54s !important; }
+
+  @keyframes panelRise { to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes floatSlow { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-7px); } }
+  @keyframes pulseRing { 0% { transform: scale(1); opacity: 0.9; } 100% { transform: scale(3.2); opacity: 0; } }
+  @keyframes dashFlow { to { stroke-dashoffset: -36; } }
+  @keyframes rotatePhone { 0%, 20% { transform: rotate(0deg); } 55%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide { transition: none; transform: none; }
+    .word, .slide.active .word { opacity: 1; transform: none; transition: none; }
+    .panel-anim, .slide.active .panel-anim { opacity: 1; transform: none; animation: none; }
+    .vzla-float, .pulse-ring, .flow-line, .phone-icon { animation: none !important; }
+  }
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 2;
+    gap: 24px;
+  }
+
+  .content-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    min-height: 0;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; width: 100%; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; width: 100%; }
+
+  .card-dark {
+    background: var(--surface-dark-card);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-outer);
+    padding: 34px;
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-dark);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s, border-color 0.3s;
+    min-width: 0;
+  }
+
+  .card-light {
+    background: var(--surface-light-card);
+    border: 1px solid transparent;
+    border-radius: var(--radius-outer);
+    padding: 32px;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s, border-color 0.3s;
+    min-width: 0;
+  }
+
+  @media (hover: hover) {
+    .interactive-card:hover { transform: translateY(-6px); }
+    .theme-dark .interactive-card:hover { background: var(--surface-dark-hover); border-color: oklch(0.74 0.14 75 / 0.45); }
+    .theme-light .interactive-card:hover { border-color: oklch(0.51 0.18 25 / 0.25); box-shadow: 0 24px 52px -14px oklch(0.2 0.04 255 / 0.14); }
+  }
+
+  .card-inner-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: var(--radius-inner);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .card-num {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--accent-text);
+    line-height: 1;
+    margin-bottom: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-h { font-size: 27px; font-weight: 700; line-height: 1.22; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .card-p { font-size: 20px; line-height: 1.48; }
+  .theme-dark .card-p { color: var(--text-on-dark-muted); }
+  .theme-light .card-p { color: var(--text-on-light-muted); }
+
+  .stat-num { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 106px; line-height: 0.92; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
+  .stat-label { font-size: 20px; font-weight: 500; line-height: 1.42; margin-top: 12px; }
+
+  .vzla-float { animation: floatSlow 7s ease-in-out infinite; }
+  .vzla-main-dark { fill: oklch(0.26 0.06 252 / 0.88); stroke: var(--accent-solid); stroke-width: 2; stroke-linejoin: round; }
+  .vzla-esequibo-dark { fill: url(#esequiboHatchDark); }
+  .vzla-main-light { fill: oklch(0.89 0.03 252); stroke: oklch(0.32 0.06 255); stroke-width: 2; stroke-linejoin: round; }
+  .vzla-esequibo-light { fill: url(#esequiboHatchLight); }
+
+  .pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+  .flow-line { stroke-dasharray: 9 7; animation: dashFlow 1.35s linear infinite; }
+
+  .quote-bar { border-left: 5px solid var(--accent-solid); padding: 18px 28px; font-size: 23px; line-height: 1.45; border-radius: 0 var(--radius-inner) var(--radius-inner) 0; }
+  .theme-dark .quote-bar { background: oklch(1 0 0 / 0.05); color: var(--text-on-dark); }
+  .theme-light .quote-bar { border-left-color: var(--critical-solid); background: var(--critical-tint); color: var(--text-on-light); }
+
+  .comp-col { border-radius: var(--radius-outer); padding: 38px; display: flex; flex-direction: column; gap: 20px; background: var(--surface-light-card); box-shadow: var(--shadow-light); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s; min-width: 0; }
+  .comp-inc { border: 2px solid var(--positive-solid); }
+  .comp-ext { border: 2px solid var(--critical-solid); }
+
+  .comp-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .comp-list li { font-size: 21px; line-height: 1.42; padding-left: 30px; position: relative; color: var(--text-on-light); }
+  .comp-inc .comp-list li::before { content: "✓"; position: absolute; left: 0; color: var(--positive-text); font-weight: 700; }
+  .comp-ext .comp-list li::before { content: "✕"; position: absolute; left: 0; color: var(--critical-text); font-weight: 700; }
+
+  .pill-switch { display: inline-flex; background: var(--surface-light-subtle); padding: 5px; border-radius: 999px; border: 1px solid var(--border-light); gap: 4px; }
+  .pill-opt { border: none; background: transparent; padding: 8px 16px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--text-on-light-muted); cursor: pointer; transition: background 0.25s, color 0.25s; }
+  .pill-opt.active { background: var(--text-on-light); color: var(--surface-light); }
+
+  .slide-footer { display: flex; justify-content: space-between; align-items: center; font-size: 15px; letter-spacing: 0.02em; position: relative; z-index: 2; padding-top: 16px; }
+  .theme-dark .slide-footer { color: oklch(0.66 0.02 255); border-top: 1px solid var(--border-dark); }
+  .theme-light .slide-footer { color: oklch(0.48 0.02 255); border-top: 1px solid var(--border-light); }
+
+  .controls {
+    position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 50;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    background: oklch(0.16 0.03 255 / 0.85); backdrop-filter: blur(12px);
+    border: 1px solid oklch(1 0 0 / 0.16); padding: 10px 7px; border-radius: 999px;
+    color: #f8fafc; font-size: 12px; font-weight: 600;
+    box-shadow: 0 10px 28px oklch(0.05 0.02 255 / 0.55);
+  }
+
+  .ctrl-btn { background: transparent; border: none; color: #f8fafc; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; font-size: 16px; -webkit-tap-highlight-color: transparent; transition: background 0.2s; }
+  @media (hover: hover) { .ctrl-btn:hover { background: oklch(1 0 0 / 0.15); } }
+  .slide-counter { padding: 4px 0; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; color: var(--text-on-dark-muted); }
+
+  .progress-track { position: fixed; top: 0; bottom: 0; left: 0; width: 4px; background: oklch(1 0 0 / 0.10); z-index: 50; }
+  .progress-fill { width: 100%; background: var(--accent-solid); height: 12.5%; transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .rotate-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: oklch(0.12 0.03 255 / 0.94); backdrop-filter: blur(14px);
+    color: #f8fafc; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 32px; gap: 20px;
+  }
+  .rotate-overlay.visible { display: flex; }
+  .phone-icon { animation: rotatePhone 2.4s ease-in-out infinite; color: var(--accent-solid); }
+  .dismiss-rotate { background: oklch(1 0 0 / 0.12); border: 1px solid oklch(1 0 0 / 0.22); color: #f8fafc; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+
+  @media print {
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+    html, body {
+      width: 1920px !important;
+      height: auto !important;
+      overflow: visible !important;
+      background: #0b1320 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .slide-stage {
+      position: static !important;
+      transform: none !important;
+      width: 1920px !important;
+      height: auto !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+    }
+    .slide, .slide.is-above, .slide.is-below, .slide.active {
+      position: relative !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      transform: none !important;
+      pointer-events: auto !important;
+      width: 1920px !important;
+      height: 1080px !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      overflow: hidden !important;
+    }
+    .slide:last-child {
+      page-break-after: auto !important;
+      break-after: auto !important;
+    }
+    .word, .panel-anim {
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+    }
+    .em-underline::after {
+      transform: scaleX(1) !important;
+    }
+    .controls, .progress-track, .rotate-overlay {
+      display: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="slide-stage" id="stage">
+
+  <!-- SLIDE 1: PORTADA CON MAPA REAL DE VENEZUELA + ESEQUIBO + CARACAS IRRADIANDO -->
+  <section class="slide theme-dark active" data-slide="1">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <span class="eyebrow panel-anim d1">Ética Económica · Exposición</span>
+    </div>
+    <div class="content-body">
+      <div style="display:grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.98fr); gap: 40px; align-items: center;">
+        <div>
+          <h1 class="hero-title" data-kinetic>
+            De las convicciones a los hechos: las <em class="em-gold em-underline">instituciones</em> del Estado
+          </h1>
+          <p class="lead panel-anim d3" style="margin-top: 30px;">
+            Cuando las instituciones son sólidas e íntegras, las convicciones de un Estado se convierten en bienestar, confianza y felicidad pública para todos.
+          </p>
+          <div class="panel-anim d4" style="margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap;">
+            <span style="padding:10px 20px; border-radius:999px; background:var(--accent-tint); color:var(--accent-text); font-weight:700; font-size:16px; border:1px solid oklch(0.74 0.14 75 / 0.35);">
+              Caso actual: Venezuela (2025–2026)
+            </span>
+            <span style="padding:10px 20px; border-radius:999px; background:oklch(1 0 0 / 0.06); color:var(--text-on-dark-muted); font-weight:600; font-size:16px; border:1px solid var(--border-dark);">
+              D. North · A. Cortina · Capital Social
+            </span>
+          </div>
+        </div>
+
+        <!-- Exact Venezuela SVG traced from reference map -->
+        <div class="panel-anim d3" style="display:flex; justify-content:center; align-items:center;">
+          <svg class="vzla-float" viewBox="0 0 620 420" width="660" height="447" aria-label="Mapa de Venezuela con Caracas irradiando a todo el país y Guayana Esequiba como Zona en Reclamación">
+            <defs>
+              <radialGradient id="caracasGlow" cx="38%" cy="22%" r="58%">
+                <stop offset="0%" stop-color="oklch(0.74 0.14 75 / 0.32)"/>
+                <stop offset="100%" stop-color="transparent"/>
+              </radialGradient>
+              <pattern id="esequiboHatchDark" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <rect width="9" height="9" fill="oklch(0.24 0.05 252 / 0.55)"/>
+                <line x1="0" y1="0" x2="0" y2="9" stroke="oklch(0.74 0.14 75 / 0.65)" stroke-width="2.4"/>
+              </pattern>
+              <clipPath id="esequiboClipDark">
+                <rect x="382" y="120" width="120" height="250"/>
+              </clipPath>
+            </defs>
+            <circle cx="265" cy="205" r="205" fill="url(#caracasGlow)"/>
+
+            <!-- Exact silhouette from reference -->
+            <path id="vzlaShapeDark" class="vzla-main-dark" d="M 69.6,42.0 L 80.6,71.2 L 66.0,94.8 L 75.1,105.8 L 75.1,113.1 L 78.7,116.7 L 86.0,114.9 L 86.0,120.3 L 96.9,111.2 L 95.1,109.4 L 100.6,100.3 L 87.8,78.4 L 87.8,62.0 L 127.9,45.6 L 133.4,47.5 L 135.2,43.8 L 166.2,51.1 L 173.5,58.4 L 173.5,69.3 L 168.0,71.2 L 169.8,74.8 L 177.1,73.0 L 189.9,78.4 L 191.7,74.8 L 209.9,71.2 L 215.4,74.8 L 235.4,71.2 L 237.2,76.6 L 253.6,83.9 L 253.6,87.6 L 273.7,87.6 L 281.0,82.1 L 286.4,85.7 L 288.3,83.9 L 284.6,80.3 L 291.9,74.8 L 301.0,76.6 L 301.0,69.3 L 342.9,67.5 L 330.2,69.3 L 322.9,78.4 L 326.5,80.3 L 330.2,76.6 L 333.8,85.7 L 337.5,82.1 L 342.9,96.7 L 346.6,94.8 L 346.6,89.4 L 352.0,89.4 L 357.5,94.8 L 366.6,94.8 L 372.1,100.3 L 381.2,102.1 L 384.8,105.8 L 379.4,107.6 L 373.9,124.0 L 377.5,131.3 L 403.1,131.3 L 404.9,127.6 L 414.0,134.9 L 423.1,133.1 L 450.4,156.8 L 454.1,165.9 L 450.4,184.1 L 452.2,204.2 L 450.4,218.7 L 443.1,224.2 L 445.0,238.8 L 455.9,249.7 L 455.9,262.5 L 465.0,297.1 L 461.4,309.8 L 463.2,315.3 L 455.9,322.6 L 455.9,331.7 L 448.6,340.8 L 448.6,349.9 L 439.5,340.8 L 430.4,339.0 L 419.4,329.9 L 419.4,317.1 L 412.2,308.0 L 412.2,291.6 L 415.8,277.0 L 423.1,269.8 L 423.1,260.6 L 419.4,258.8 L 417.6,249.7 L 406.7,247.9 L 410.3,242.4 L 410.3,231.5 L 404.9,226.0 L 393.9,227.8 L 388.5,222.4 L 386.7,226.0 L 392.1,235.1 L 384.8,238.8 L 383.0,244.2 L 373.9,244.2 L 357.5,255.2 L 339.3,255.2 L 337.5,258.8 L 332.0,258.8 L 330.2,271.6 L 317.4,260.6 L 297.4,262.5 L 290.1,255.2 L 282.8,257.0 L 277.3,247.9 L 273.7,257.0 L 290.1,273.4 L 288.3,286.2 L 295.6,297.1 L 295.6,306.2 L 301.0,309.8 L 313.8,309.8 L 313.8,313.5 L 297.4,318.9 L 291.9,331.7 L 266.4,342.6 L 262.8,349.9 L 255.5,353.6 L 253.6,348.1 L 230.0,353.6 L 215.4,337.2 L 208.1,308.0 L 191.7,295.3 L 204.4,278.9 L 189.9,255.2 L 189.9,224.2 L 209.9,189.6 L 206.3,187.8 L 199.0,196.9 L 149.8,196.9 L 146.1,200.5 L 124.3,175.0 L 111.5,171.4 L 71.4,173.2 L 66.0,162.3 L 58.7,160.4 L 60.5,133.1 L 53.2,127.6 L 49.6,113.1 L 44.1,111.2 L 42.3,105.8 L 36.8,109.4 L 35.0,105.8 L 44.1,93.0 L 45.9,74.8 L 51.4,63.9 L 69.6,43.8 Z"/>
+
+            <!-- Guayana Esequiba hatched overlay -->
+            <use href="#vzlaShapeDark" class="vzla-esequibo-dark" clip-path="url(#esequiboClipDark)"/>
+            <!-- Divider line for Esequibo -->
+            <path d="M 381,131 L 392,162 L 394,195 L 389,224" fill="none" stroke="var(--accent-solid)" stroke-width="1.8" stroke-dasharray="5 4"/>
+
+            <!-- Isla de Margarita -->
+            <path class="vzla-main-dark" d="M 288,58 L 303,54 L 307,62 L 292,65 Z"/>
+
+            <!-- Flow rays radiating from Caracas (232, 74) across all regions -->
+            <g fill="none" stroke="oklch(0.79 0.14 75 / 0.72)" stroke-width="2">
+              <path class="flow-line" d="M 232,74 Q 145,95 66,144"/>
+              <path class="flow-line" d="M 232,74 Q 175,120 138,162"/>
+              <path class="flow-line" d="M 232,74 Q 222,190 250,312"/>
+              <path class="flow-line" d="M 232,74 Q 290,145 344,218"/>
+              <path class="flow-line" d="M 232,74 Q 315,82 365,112"/>
+              <path class="flow-line" d="M 232,74 Q 355,140 434,252"/>
+            </g>
+
+            <!-- Terminal nodes (no state names) -->
+            <circle cx="66" cy="144" r="5" fill="var(--accent-solid)"/>
+            <circle cx="138" cy="162" r="5" fill="var(--accent-solid)"/>
+            <circle cx="250" cy="312" r="5" fill="var(--accent-solid)"/>
+            <circle cx="344" cy="218" r="5" fill="var(--accent-solid)"/>
+            <circle cx="365" cy="112" r="5" fill="var(--accent-solid)"/>
+            <circle cx="434" cy="252" r="5" fill="var(--accent-solid)"/>
+
+            <!-- Central Source: Caracas -->
+            <g transform="translate(232, 74)">
+              <circle class="pulse-ring" r="14" fill="none" stroke="var(--accent-solid)" stroke-width="2.2"/>
+              <circle r="8.5" fill="var(--accent-solid)"/>
+              <rect x="-54" y="-42" width="108" height="25" rx="12.5" fill="oklch(0.15 0.03 255 / 0.92)" stroke="var(--accent-solid)" stroke-width="1.2"/>
+              <text x="0" y="-25" text-anchor="middle" fill="#f8fafc" font-family="Plus Jakarta Sans" font-size="12.5" font-weight="700">CARACAS</text>
+            </g>
+
+            <!-- Esequibo Label well inside viewBox -->
+            <g transform="translate(468, 250)">
+              <line x1="-18" y1="-4" x2="4" y2="-4" stroke="var(--accent-solid)" stroke-width="1.5"/>
+              <text x="8" y="-6" fill="var(--accent-text)" font-family="Plus Jakarta Sans" font-size="13" font-weight="700">Guayana Esequiba</text>
+              <text x="8" y="12" fill="var(--text-on-dark-muted)" font-family="Plus Jakarta Sans" font-size="11.5" font-style="italic">(Zona en Reclamación)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer panel-anim d5">
+      <span>Desde Caracas, las instituciones irradian reglas e incentivos hacia todo el territorio</span>
+      <span class="num-tabular">01 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: DOUGLASS NORTH Y REDUCCIÓN DE COSTOS DE TRANSACCIÓN -->
+  <section class="slide theme-light is-below" data-slide="2">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <div>
+        <span class="eyebrow panel-anim d1">Economía Institucional · Douglass North</span>
+        <h2 class="slide-title" data-kinetic>Instituciones y <em class="em-crimson em-underline">reducción de costos</em></h2>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="panel-anim d2" style="margin-bottom: 30px; display: flex; align-items: center; justify-content: space-between; background: var(--surface-light-card); padding: 22px 36px; border-radius: var(--radius-outer); box-shadow: var(--shadow-light);">
+        <div style="text-align:center;">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-on-light-muted);">1. Convicciones</div>
+          <div class="display-font" style="font-size:32px; font-weight:700;">Metas del Estado</div>
+        </div>
+        <svg width="82" height="24" viewBox="0 0 82 24"><path class="flow-line" d="M 4,12 L 70,12" stroke="var(--critical-solid)" stroke-width="2.5" fill="none"/><path d="M 66,6 L 76,12 L 66,18" fill="none" stroke="var(--critical-solid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="text-align:center;">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--critical-text);">2. Reglas de North</div>
+          <div class="display-font" style="font-size:32px; font-weight:700; color:var(--critical-text);">Formales e Informales</div>
+        </div>
+        <svg width="82" height="24" viewBox="0 0 82 24"><path class="flow-line" d="M 4,12 L 70,12" stroke="var(--critical-solid)" stroke-width="2.5" fill="none"/><path d="M 66,6 L 76,12 L 66,18" fill="none" stroke="var(--critical-solid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div style="text-align:center;">
+          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--positive-text);">3. Eficiencia</div>
+          <div class="display-font" style="font-size:32px; font-weight:700; color:var(--positive-text);">Menos Costos de Transacción</div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card-light interactive-card panel-anim d3">
+          <div class="card-num">01</div>
+          <div class="card-h">Bajan costos de transacción</div>
+          <p class="card-p">Según <strong>Douglass North (1990)</strong>, reglas claras reducen el costo de negociar, contratar, verificar y hacer cumplir acuerdos.</p>
+        </div>
+        <div class="card-light interactive-card panel-anim d4">
+          <div class="card-num">02</div>
+          <div class="card-h">Reducen la incertidumbre</div>
+          <p class="card-p">Permiten a ciudadanos y empresas planificar a largo plazo sin miedo a cambios arbitrarios de las reglas.</p>
+        </div>
+        <div class="card-light interactive-card panel-anim d5">
+          <div class="card-num">03</div>
+          <div class="card-h">Alinean incentivos</div>
+          <p class="card-p">Premian la inversión productiva y sancionan el oportunismo, transformando discursos en decisiones creíbles.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Fuente: Douglass North, Institutions, Institutional Change and Economic Performance (1990)</span>
+      <span class="num-tabular">02 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: VALORES DE LA INSTITUCIÓN Y ÉTICA PÚBLICA DE FELICIDAD PARA TODOS -->
+  <section class="slide theme-dark is-below" data-slide="3">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <div>
+        <span class="eyebrow panel-anim d1">Ética Pública · Cortina, Savater, Bosch &amp; Cavallotti</span>
+        <h2 class="slide-title" data-kinetic>Valores para la <em class="em-gold em-underline">felicidad común</em></h2>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="grid-3">
+        <div class="card-dark interactive-card panel-anim d3">
+          <div class="card-inner-badge" style="background:var(--accent-tint); color:var(--accent-text);">Adela Cortina (Cap. 1 y 3)</div>
+          <div class="card-h">Bien interno y Justicia</div>
+          <p class="card-p">La institución existe para servir a la sociedad (<strong>bien interno</strong>), no para el lucro o poder de sus funcionarios (<strong>bien externo</strong>).</p>
+        </div>
+        <div class="card-dark interactive-card panel-anim d4">
+          <div class="card-inner-badge" style="background:var(--accent-tint); color:var(--accent-text);">Savater (Cap. 2) &amp; Aristóteles</div>
+          <div class="card-h">Ética de mínimos = felicidad</div>
+          <p class="card-p">La ética pública garantiza condiciones mínimas de justicia y dignidad para que <strong>todos</strong> puedan buscar su felicidad sin dañarse.</p>
+        </div>
+        <div class="card-dark interactive-card panel-anim d5">
+          <div class="card-inner-badge" style="background:var(--accent-tint); color:var(--accent-text);">Bosch &amp; Cavallotti (2016)</div>
+          <div class="card-h">Integridad y Veracidad</div>
+          <p class="card-p">Una institución íntegra une <strong>justicia, coherencia, principios rectos y recta motivación</strong> orientada al bien común.</p>
+        </div>
+      </div>
+      <div class="quote-bar panel-anim d5" style="margin-top: 30px;">
+        Valores esenciales del Estado: <strong>Transparencia · Veracidad · Justicia · Rendición de cuentas · Servicio ciudadano</strong>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Fuentes: A. Cortina (Ética de la empresa); F. Savater (Cap. 2); M. Bosch y R. Cavallotti (2016)</span>
+      <span class="num-tabular">03 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: CAPITAL SOCIAL Y REDES -->
+  <section class="slide theme-light is-below" data-slide="4">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <div>
+        <span class="eyebrow teal panel-anim d1">Capital Social · Castaño &amp; Hernández-Medina</span>
+        <h2 class="slide-title" data-kinetic>Redes que sostienen la <em class="em-teal em-underline">confianza</em></h2>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="grid-3">
+        <div class="card-light interactive-card panel-anim d3" style="border-top: 6px solid var(--positive-solid);">
+          <div class="card-inner-badge" style="background:var(--positive-tint); color:var(--positive-text);">Lazos Horizontales</div>
+          <div class="card-h">Bonding &amp; Bridging</div>
+          <p class="card-p"><strong>Bonding:</strong> familia y círculo cercano. <strong>Bridging:</strong> puentes con otros grupos que generan innovación y nuevos mercados.</p>
+        </div>
+        <div class="card-light interactive-card panel-anim d4" style="border-top: 6px solid var(--accent-solid);">
+          <div class="card-inner-badge" style="background:var(--accent-tint); color:#92400e;">Lazos Verticales</div>
+          <div class="card-h">Linking Capital</div>
+          <p class="card-p"><strong>Hernández-Medina, Morales et al. (2024):</strong> en Sudamérica hay <em>bonding</em> fuerte, pero sin confianza en las instituciones el crecimiento se frena.</p>
+        </div>
+        <div class="card-light interactive-card panel-anim d5" style="border-top: 6px solid var(--critical-solid);">
+          <div class="card-inner-badge" style="background:var(--critical-tint); color:var(--critical-text);">Castaño (2005)</div>
+          <div class="card-h">El lubricante económico</div>
+          <p class="card-p">Honestidad, reciprocidad y cumplimiento de compromisos bajan los costos de transacción. Sin ética, las redes se vuelven excluyentes.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Fuentes: M. S. Castaño (ICE, 2005) · P. Hernández-Medina, L. Morales-La Paz et al. (Economics &amp; Sociology, 2024)</span>
+      <span class="num-tabular">04 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: NOTICIAS MODERNAS 1 (BCV, CEDICE, SENIAT 2026) -->
+  <section class="slide theme-dark is-below" data-slide="5">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <div>
+        <span class="eyebrow panel-anim d1">Coyuntura Venezuela · Nov–Dic 2026</span>
+        <h2 class="slide-title" data-kinetic>Política monetaria y <em class="em-gold em-underline">credibilidad hoy</em></h2>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="grid-3">
+        <div class="card-dark interactive-card panel-anim d3">
+          <div class="card-inner-badge" style="background:var(--accent-tint); color:var(--accent-text);">Fuente: BCV (Nov 2026)</div>
+          <div class="stat-num" style="font-size:88px; color:var(--text-on-dark);" data-count="306.8" data-suffix="%">306,8%</div>
+          <div class="stat-label" style="color:var(--text-on-dark-muted);">Inflación interanual oficial (3,7% mensual). El BCV promete pulverizar la brecha cambiaria en 2027.</div>
+        </div>
+        <div class="card-dark interactive-card panel-anim d4" style="border-color: oklch(0.75 0.15 25 / 0.38);">
+          <div class="card-inner-badge" style="background:oklch(0.51 0.18 25 / 0.22); color:var(--critical-text-on-dark);">Fuente: Cedice Libertad</div>
+          <div class="stat-num" style="font-size:88px; color:var(--critical-text-on-dark);">&gt;$1.000</div>
+          <div class="stat-label" style="color:var(--text-on-dark-muted);">Canasta básica familiar en nov. 2026 (proyección anual &gt;300%). Contraste de cifras erosiona expectativas.</div>
+        </div>
+        <div class="card-dark interactive-card panel-anim d5">
+          <div class="card-inner-badge" style="background:var(--positive-tint); color:oklch(0.78 0.12 175);">Fuente: SENIAT / Banca y Negocios</div>
+          <div class="stat-num" style="font-size:82px; color:oklch(0.78 0.12 175);">+$13.000M</div>
+          <div class="stat-label" style="color:var(--text-on-dark-muted);">Meta anual de recaudación tributaria con digitalización, pero el crédito e inversión esperan reglas estables.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Fuentes reales: Banco Central de Venezuela (BCV), Cedice Libertad, SENIAT y Banca y Negocios (2026)</span>
+      <span class="num-tabular">05 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: EL COSTO DE LA OPACIDAD INSTITUCIONAL (JURISDICCIÓN, INVERSIÓN EXTRANJERA, DELCY Y MACHADO) -->
+  <section class="slide theme-light is-below" data-slide="6">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <div>
+        <span class="eyebrow panel-anim d1">Coyuntura Venezuela · Ecosistema / Transparencia (2026)</span>
+        <h2 class="slide-title" data-kinetic>El costo de la <em class="em-crimson em-underline">opacidad institucional</em></h2>
+      </div>
+    </div>
+    <div class="content-body">
+      <div style="display:grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 34px; align-items: center;">
+        <!-- Exact Venezuela Map (Light) -->
+        <div class="card-light panel-anim d3" style="padding: 22px; text-align:center;">
+          <svg viewBox="0 0 600 410" width="490" height="335" aria-label="Mapa de Venezuela mostrando impacto desde Caracas hacia todo el territorio">
+            <defs>
+              <pattern id="esequiboHatchLight" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <rect width="9" height="9" fill="oklch(0.92 0.02 25 / 0.45)"/>
+                <line x1="0" y1="0" x2="0" y2="9" stroke="oklch(0.51 0.18 25 / 0.55)" stroke-width="2.2"/>
+              </pattern>
+              <clipPath id="esequiboClipLight">
+                <rect x="382" y="120" width="120" height="250"/>
+              </clipPath>
+            </defs>
+            <path id="vzlaShapeLight" class="vzla-main-light" d="M 69.6,42.0 L 80.6,71.2 L 66.0,94.8 L 75.1,105.8 L 75.1,113.1 L 78.7,116.7 L 86.0,114.9 L 86.0,120.3 L 96.9,111.2 L 95.1,109.4 L 100.6,100.3 L 87.8,78.4 L 87.8,62.0 L 127.9,45.6 L 133.4,47.5 L 135.2,43.8 L 166.2,51.1 L 173.5,58.4 L 173.5,69.3 L 168.0,71.2 L 169.8,74.8 L 177.1,73.0 L 189.9,78.4 L 191.7,74.8 L 209.9,71.2 L 215.4,74.8 L 235.4,71.2 L 237.2,76.6 L 253.6,83.9 L 253.6,87.6 L 273.7,87.6 L 281.0,82.1 L 286.4,85.7 L 288.3,83.9 L 284.6,80.3 L 291.9,74.8 L 301.0,76.6 L 301.0,69.3 L 342.9,67.5 L 330.2,69.3 L 322.9,78.4 L 326.5,80.3 L 330.2,76.6 L 333.8,85.7 L 337.5,82.1 L 342.9,96.7 L 346.6,94.8 L 346.6,89.4 L 352.0,89.4 L 357.5,94.8 L 366.6,94.8 L 372.1,100.3 L 381.2,102.1 L 384.8,105.8 L 379.4,107.6 L 373.9,124.0 L 377.5,131.3 L 403.1,131.3 L 404.9,127.6 L 414.0,134.9 L 423.1,133.1 L 450.4,156.8 L 454.1,165.9 L 450.4,184.1 L 452.2,204.2 L 450.4,218.7 L 443.1,224.2 L 445.0,238.8 L 455.9,249.7 L 455.9,262.5 L 465.0,297.1 L 461.4,309.8 L 463.2,315.3 L 455.9,322.6 L 455.9,331.7 L 448.6,340.8 L 448.6,349.9 L 439.5,340.8 L 430.4,339.0 L 419.4,329.9 L 419.4,317.1 L 412.2,308.0 L 412.2,291.6 L 415.8,277.0 L 423.1,269.8 L 423.1,260.6 L 419.4,258.8 L 417.6,249.7 L 406.7,247.9 L 410.3,242.4 L 410.3,231.5 L 404.9,226.0 L 393.9,227.8 L 388.5,222.4 L 386.7,226.0 L 392.1,235.1 L 384.8,238.8 L 383.0,244.2 L 373.9,244.2 L 357.5,255.2 L 339.3,255.2 L 337.5,258.8 L 332.0,258.8 L 330.2,271.6 L 317.4,260.6 L 297.4,262.5 L 290.1,255.2 L 282.8,257.0 L 277.3,247.9 L 273.7,257.0 L 290.1,273.4 L 288.3,286.2 L 295.6,297.1 L 295.6,306.2 L 301.0,309.8 L 313.8,309.8 L 313.8,313.5 L 297.4,318.9 L 291.9,331.7 L 266.4,342.6 L 262.8,349.9 L 255.5,353.6 L 253.6,348.1 L 230.0,353.6 L 215.4,337.2 L 208.1,308.0 L 191.7,295.3 L 204.4,278.9 L 189.9,255.2 L 189.9,224.2 L 209.9,189.6 L 206.3,187.8 L 199.0,196.9 L 149.8,196.9 L 146.1,200.5 L 124.3,175.0 L 111.5,171.4 L 71.4,173.2 L 66.0,162.3 L 58.7,160.4 L 60.5,133.1 L 53.2,127.6 L 49.6,113.1 L 44.1,111.2 L 42.3,105.8 L 36.8,109.4 L 35.0,105.8 L 44.1,93.0 L 45.9,74.8 L 51.4,63.9 L 69.6,43.8 Z"/>
+            <use href="#vzlaShapeLight" class="vzla-esequibo-light" clip-path="url(#esequiboClipLight)"/>
+            <path d="M 381,131 L 392,162 L 394,195 L 389,224" fill="none" stroke="var(--critical-solid)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <path class="vzla-main-light" d="M 288,58 L 303,54 L 307,62 L 292,65 Z"/>
+
+            <g fill="none" stroke="oklch(0.51 0.18 25 / 0.72)" stroke-width="1.9">
+              <path class="flow-line" d="M 232,74 Q 145,95 66,144"/>
+              <path class="flow-line" d="M 232,74 Q 222,190 250,312"/>
+              <path class="flow-line" d="M 232,74 Q 290,145 344,218"/>
+              <path class="flow-line" d="M 232,74 Q 355,140 434,252"/>
+            </g>
+            <g transform="translate(232, 74)">
+              <circle class="pulse-ring" r="14" fill="none" stroke="var(--critical-solid)" stroke-width="2.2"/>
+              <circle r="8" fill="var(--critical-solid)"/>
+              <text x="14" y="-8" fill="var(--critical-text)" font-family="Plus Jakarta Sans" font-size="13" font-weight="700">Caracas · Decisión central</text>
+            </g>
+            <g transform="translate(468, 250)">
+              <line x1="-16" y1="-4" x2="4" y2="-4" stroke="var(--critical-solid)" stroke-width="1.4"/>
+              <text x="8" y="-6" fill="var(--critical-text)" font-family="Plus Jakarta Sans" font-size="12.5" font-weight="700">Guayana Esequiba</text>
+              <text x="8" y="11" fill="var(--text-on-light-muted)" font-family="Plus Jakarta Sans" font-size="11" font-style="italic">(Zona en Reclamación)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap: 18px;">
+          <!-- Card 1: Jurisdicción e Inversión Extranjera (Delcy vs Machado) -->
+          <div class="card-light interactive-card panel-anim d3" style="border-left: 7px solid var(--critical-solid); padding: 22px 26px;">
+            <span style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--critical-text);">Falta de Jurisdicción y Stop a la Inversión (Ecosistema, 2026)</span>
+            <p class="card-p" style="font-size:18.5px; margin-top:6px;">
+              Sin seguridad jurídica ni tribunales independientes se frena la inversión extranjera. Hoy compiten dos planes para levantarla:
+              <strong>Delcy Rodríguez</strong> (<em>Plan Venezuela Renace</em>, reforma a Hidrocarburos bajo control estatal) vs.
+              <strong>María Corina Machado</strong> (<em>Venezuela, Tierra de Gracia</em>: refundación institucional y garantías plenas a contratos).
+            </p>
+          </div>
+
+          <!-- Card 2: IPC -->
+          <div class="card-light interactive-card panel-anim d4" style="border-left: 7px solid var(--accent-solid); padding: 20px 26px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <span style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#92400e;">Transparencia Internacional (IPC 2025–2026)</span>
+              <span class="display-font num-tabular" style="font-size:40px; font-weight:700; color:var(--critical-text);">180 / 182</span>
+            </div>
+            <p class="card-p" style="font-size:18px; margin-top:4px;">Con <strong>10/100 pts</strong>, la corrupción sistémica rompe la confianza entre el inversionista, el ciudadano y el Estado.</p>
+          </div>
+
+          <!-- Card 3: Presupuesto -->
+          <div class="card-light interactive-card panel-anim d5" style="border-left: 7px solid var(--positive-solid); padding: 20px 26px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <span style="font-size:12.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--positive-text);">Transparencia Venezuela · Opacidad Fiscal</span>
+              <span class="display-font num-tabular" style="font-size:38px; font-weight:700; color:#92400e;" data-count="2016" data-int="true">2016</span>
+            </div>
+            <p class="card-p" style="font-size:18px; margin-top:4px;">Sin publicación oficial de la <strong>Ley de Presupuesto Nacional</strong> desde 2016: se anula la rendición de cuentas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Fuentes reales: Ecosistema (ecosistemag.com), Transparencia Internacional (IPC 2025–2026) y Transparencia Venezuela</span>
+      <span class="num-tabular">06 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: VIVIR EN UN ESTADO QUE INSPIRE CONFIANZA -->
+  <section class="slide theme-light is-below" data-slide="7">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <div>
+        <span class="eyebrow teal panel-anim d1">Acemoglu &amp; Robinson · Legitimidad</span>
+        <h2 class="slide-title" data-kinetic>Un Estado que inspire <em class="em-teal em-underline">confianza</em></h2>
+      </div>
+      <div class="panel-anim d1">
+        <div class="pill-switch" id="modelSwitch">
+          <button class="pill-opt active" data-focus="both">Comparar</button>
+          <button class="pill-opt" data-focus="inc">Confianza</button>
+          <button class="pill-opt" data-focus="ext">Desconfianza</button>
+        </div>
+      </div>
+    </div>
+    <div class="content-body">
+      <div class="grid-2">
+        <div id="colInc" class="comp-col comp-inc interactive-card panel-anim d3">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--positive-solid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="display-font" style="font-size:38px; font-weight:700; color:var(--positive-text);">Instituciones Inclusivas</span>
+          </div>
+          <ul class="comp-list">
+            <li>Inspiran confianza: el ciudadano invierte, ahorra y emprende sin miedo a la arbitrariedad.</li>
+            <li>Reducen costos de transacción y fortalecen el <strong>linking capital</strong>.</li>
+            <li>Cumplen su <strong>bien interno</strong>: seguridad jurídica, transparencia y bienestar para todos.</li>
+          </ul>
+        </div>
+        <div id="colExt" class="comp-col comp-ext interactive-card panel-anim d4">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--critical-solid)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+            <span class="display-font" style="font-size:38px; font-weight:700; color:var(--critical-text);">Instituciones Extractivas</span>
+          </div>
+          <ul class="comp-list">
+            <li>Generan desconfianza: “instituciones fachada” sin jueces ni contraloría independientes.</li>
+            <li>Disparan la informalidad y obligan al ciudadano a refugiarse solo en redes cercanas.</li>
+            <li>Sustituyen el servicio público por rentas privadas y opacidad fiscal.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Fuente: D. Acemoglu &amp; J. Robinson (Por qué fracasan los países) · A. Cortina</span>
+      <span class="num-tabular">07 / 08</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: CIERRE -->
+  <section class="slide theme-dark is-below" data-slide="8">
+    <div class="bg-grid"></div>
+    <div class="header-row">
+      <span class="eyebrow panel-anim d1">Conclusión · El reto ciudadano y estatal</span>
+    </div>
+    <div class="content-body" style="align-items: flex-start;">
+      <h2 class="hero-title" data-kinetic style="font-size: 90px; max-width: 1560px;">
+        No basta con tener buenas convicciones; necesitamos <em class="em-gold em-underline">instituciones</em> que inspiren confianza.
+      </h2>
+      <div class="grid-3" style="margin-top: 42px;">
+        <div class="card-dark interactive-card panel-anim d3" style="padding: 26px 30px;">
+          <strong style="color:var(--accent-text); font-size:21px;">1. Reglas que bajen costos</strong>
+          <div style="color:var(--text-on-dark-muted); font-size:19px; margin-top:8px;">Seguridad jurídica y jurisdicción real (North)</div>
+        </div>
+        <div class="card-dark interactive-card panel-anim d4" style="padding: 26px 30px;">
+          <strong style="color:var(--accent-text); font-size:21px;">2. Ética de felicidad pública</strong>
+          <div style="color:var(--text-on-dark-muted); font-size:19px; margin-top:8px;">Transparencia y bien interno (Cortina / Savater)</div>
+        </div>
+        <div class="card-dark interactive-card panel-anim d5" style="padding: 26px 30px;">
+          <strong style="color:var(--accent-text); font-size:21px;">3. Redes con confianza</strong>
+          <div style="color:var(--text-on-dark-muted); font-size:19px; margin-top:8px;">Reconstruir el linking capital en Venezuela</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer panel-anim d5">
+      <span>¡Muchas gracias! · Espacio para preguntas</span>
+      <span class="num-tabular">08 / 08</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Vertical Navigation HUD -->
+<div class="controls" aria-label="Controles de presentación">
+  <button class="ctrl-btn" id="prevBtn" title="Subir (↑)">&#8593;</button>
+  <span class="slide-counter" id="counter">01/08</span>
+  <button class="ctrl-btn" id="nextBtn" title="Bajar (↓)">&#8595;</button>
+  <button class="ctrl-btn" id="fsBtn" title="Pantalla completa (F)">&#x26F6;</button>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+<!-- Mobile / Tablet Portrait Rotate Prompt -->
+<div class="rotate-overlay" id="rotateOverlay" role="dialog" aria-modal="true" aria-label="Sugerencia de rotación">
+  <svg class="phone-icon" width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="2" width="12" height="20" rx="2" ry="2"/>
+    <line x1="12" y1="18" x2="12.01" y2="18"/>
+  </svg>
+  <div class="display-font" style="font-size:34px; font-weight:700;">Gira tu dispositivo</div>
+  <p style="font-size:16px; color:var(--text-on-dark-muted); max-width:300px; line-height:1.5;">
+    Esta presentación 16:9 se ve mucho mejor en formato horizontal (landscape).
+  </p>
+  <button class="dismiss-rotate" id="dismissRotate">Continuar así</button>
+</div>
+
+<script>
+  (function () {
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    const rotateOverlay = document.getElementById('rotateOverlay');
+    const total = slides.length;
+    let current = 0;
+    let lockScroll = false;
+    let rotateDismissed = false;
+
+    document.querySelectorAll('[data-kinetic]').forEach(el => {
+      const nodes = Array.from(el.childNodes);
+      el.innerHTML = '';
+      let wordIdx = 0;
+      nodes.forEach(node => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const tokens = node.textContent.split(/(\s+)/);
+          tokens.forEach(tok => {
+            if (!tok) return;
+            if (/^\s+$/.test(tok)) {
+              el.appendChild(document.createTextNode(' '));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'kinetic-line';
+              const w = document.createElement('span');
+              w.className = 'word';
+              w.textContent = tok;
+              w.style.transitionDelay = `${0.08 + wordIdx * 0.045}s`;
+              span.appendChild(w);
+              el.appendChild(span);
+              wordIdx++;
+            }
+          });
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          const clone = node.cloneNode(false);
+          const span = document.createElement('span');
+          span.className = 'kinetic-line';
+          const w = document.createElement('span');
+          w.className = 'word';
+          w.textContent = node.textContent;
+          w.style.transitionDelay = `${0.08 + wordIdx * 0.045}s`;
+          clone.appendChild(w);
+          span.appendChild(clone);
+          el.appendChild(span);
+          wordIdx++;
+        }
+      });
+    });
+
+    function scaleStage() {
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const scale = Math.min(vw / 1920, vh / 1080);
+      document.documentElement.style.setProperty('--stage-scale', scale);
+
+      const isPortraitMobile = (vh > vw) && (vw <= 920);
+      rotateOverlay.classList.toggle('visible', isPortraitMobile && !rotateDismissed);
+    }
+
+    function animateCounters(slideEl) {
+      slideEl.querySelectorAll('[data-count]').forEach(el => {
+        const target = parseFloat(el.dataset.count);
+        const isInt = el.dataset.int === 'true';
+        const suffix = el.dataset.suffix || '';
+        const duration = 850;
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const ease = 1 - Math.pow(1 - t, 3);
+          const val = target * ease;
+          el.textContent = (isInt ? Math.round(val) : val.toFixed(1).replace('.', ',')) + suffix;
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(total - 1, index));
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'is-above', 'is-below');
+        if (i < current) s.classList.add('is-above');
+        else if (i > current) s.classList.add('is-below');
+        else {
+          s.classList.add('active');
+          animateCounters(s);
+        }
+      });
+      counter.textContent = `${String(current + 1).padStart(2, '0')}/${String(total).padStart(2, '0')}`;
+      progress.style.height = `${((current + 1) / total) * 100}%`;
+    }
+
+    function stepSlide(delta) {
+      if (lockScroll) return;
+      lockScroll = true;
+      showSlide(current + delta);
+      setTimeout(() => { lockScroll = false; }, 520);
+    }
+
+    const modelSwitch = document.getElementById('modelSwitch');
+    if (modelSwitch) {
+      const colInc = document.getElementById('colInc');
+      const colExt = document.getElementById('colExt');
+      modelSwitch.querySelectorAll('.pill-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modelSwitch.querySelectorAll('.pill-opt').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const mode = btn.dataset.focus;
+          colInc.style.opacity = mode === 'ext' ? '0.32' : '1';
+          colExt.style.opacity = mode === 'inc' ? '0.32' : '1';
+          colInc.style.transform = mode === 'inc' ? 'scale(1.02)' : 'scale(1)';
+          colExt.style.transform = mode === 'ext' ? 'scale(1.02)' : 'scale(1)';
+        });
+      });
+    }
+
+    document.getElementById('dismissRotate').addEventListener('click', () => {
+      rotateDismissed = true;
+      rotateOverlay.classList.remove('visible');
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => stepSlide(-1));
+    document.getElementById('nextBtn').addEventListener('click', () => stepSlide(1));
+    document.getElementById('fsBtn').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    window.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) < 18) return;
+      stepSlide(e.deltaY > 0 ? 1 : -1);
+    }, { passive: true });
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchend', (e) => {
+      const dy = touchStartY - e.changedTouches[0].clientY;
+      if (Math.abs(dy) > 40) stepSlide(dy > 0 ? 1 : -1);
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault(); stepSlide(1);
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault(); stepSlide(-1);
+      } else if (e.key === 'Home') {
+        showSlide(0);
+      } else if (e.key === 'End') {
+        showSlide(total - 1);
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('fsBtn').click();
+      }
+    });
+
+    window.addEventListener('resize', scaleStage);
+    scaleStage();
+    showSlide(0);
+  })();
+</script>
+</body>
+</html>
